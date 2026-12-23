@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: rastroflow
+  config:
+    # Lê o .env da raiz do repositório, rodando a partir da raiz ou de backend/
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      # O Hibernate só confere as tabelas; quem vai criá-las é o Flyway, na Fase 1
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoint:
+    health:
+      # Mostra o status de cada parte (como o banco), sem expor detalhes internos
+      show-components: always
